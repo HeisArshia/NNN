@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#e85a0c" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Iron Quest" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="icon" type="image/png" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<title>Iron Quest — 33 days. Reclaim your drive.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="layout">
+  <aside class="hero">
+    <p class="kicker">A 33-day reset for men</p>
+    <h1>Iron<br>Quest</h1>
+    <p class="mission">No porn. No masturbation. Thirty-three days, December 15 to January 16, to take back your focus, your energy and your self-respect.</p>
+    <div class="ring-card">
+      <div class="ring" id="ring"><span id="ring-pct">0%</span></div>
+      <div>
+        <div class="big"><span id="hero-days">0</span> <small>/ 33 days</small></div>
+        <div class="sub"><span id="hero-xp">0</span> XP saved on this device</div>
+        <div class="today" id="hero-today"></div>
+      </div>
+    </div>
+    <ul class="rules">
+      <li><b>No porn.</b> Not a peek, not a scroll past it.</li>
+      <li><b>No masturbation.</b> The urge is a wave. It passes.</li>
+      <li><b>No bargaining.</b> If you slip, log it and restart the same day.</li>
+    </ul>
+  </aside>
+
+  <main class="phone">
+    <header class="phone-head">
+      <div class="logo">33</div>
+      <div class="titles"><b>Iron Quest</b><small id="head-sub">Day 1 is open</small></div>
+      <div class="pills"><span class="pill ember">🔥 <b id="p-streak">0</b></span><span class="pill gold">⚡ <b id="p-xp">0</b></span></div>
+    </header>
+
+    <div class="screens">
+      <section id="v-path" class="screen on">
+        <button class="cool-btn" onclick="coolDownNow()"><span aria-hidden="true">🛡️</span><span>Cool Down Now<small>Urge hitting? Start a reset in one tap</small></span></button>
+        <div class="today-banner" id="banner"></div>
+        <div class="gear" id="gear"></div>
+        <div class="checkin" id="checkin"></div>
+        <div class="trail" id="trail"></div>
+      </section>
+
+      <section id="v-shield" class="screen">
+        <p class="eyebrow blue">Urge shield</p>
+        <h2>Outlast the wave</h2>
+        <p class="lead">Pick a reset and start it now. Most urges crest within three minutes.</p>
+        <small class="chips-label">What set this off? It is logged with your reset.</small>
+        <div class="chips" id="chips"></div>
+        <div class="modes" role="group" aria-label="Cool-down mode">
+          <button class="mode on" data-m="breathe" onclick="setMode('breathe')"><span>🫁</span>Breathe</button>
+          <button class="mode" data-m="move" onclick="setMode('move')"><span>💪</span>Move</button>
+          <button class="mode" data-m="focus" onclick="setMode('focus')"><span>🧠</span>Focus</button>
+        </div>
+        <div id="panel-breathe">
+          <div class="orb-wrap"><div class="orb" id="orb"><small id="orb-label">Ready</small><b id="orb-time">60</b></div></div>
+          <button class="btn" id="breath-btn" onclick="toggleBreath()">Start 60-second reset</button>
+          <p class="note" id="breath-note">Finish the minute for +20 XP. Stopping early keeps the wave for later.</p>
+        </div>
+        <div id="panel-sprint" hidden>
+          <div class="sprint">
+            <small id="sp-label">Ready</small>
+            <b id="sp-time">60</b>
+            <p id="sp-cue"></p>
+            <div class="sp-bar"><i id="sp-bar"></i></div>
+          </div>
+          <button class="btn" id="sprint-btn" onclick="toggleSprint()">Start</button>
+          <p class="note" id="sp-note"></p>
+        </div>
+        <div class="steps-card"><small id="steps-title"></small><ol id="steps"></ol></div>
+        <div class="regret">
+          <span class="reg-title">Two paths from here</span>
+          <div class="reg-row"><b>10 minutes from now</b>
+            <div class="reg-cols">
+              <div class="hold"><span class="lab">Ride it out</span>The wave has passed. You feel calm, clear and in control.</div>
+              <div class="give"><span class="lab">Give in</span>A short rush, then a flat, foggy, restless feeling.</div>
+            </div></div>
+          <div class="reg-row"><b>Tomorrow morning</b>
+            <div class="reg-cols">
+              <div class="hold"><span class="lab">Ride it out</span><span id="reg-hold-later"></span></div>
+              <div class="give"><span class="lab">Give in</span>You restart the count, feel heavy, and the next urge hits harder.</div>
+            </div></div>
+          <div class="reg-why"><small>Your reason</small><p id="why-show"></p></div>
+          <p class="reg-foot">A slip is data, not failure. But right now you still have the choice.</p>
+        </div>
+        <p class="tip" id="tip"></p>
+        <button class="link" onclick="slip()">Gave in? Log it and restart. No shame.</button>
+      </section>
+
+      <section id="v-progress" class="screen">
+        <p class="eyebrow gold">Progress</p>
+        <h2>The record</h2>
+        <div class="stats3">
+          <div><b id="s-days">0</b><small>Days</small></div>
+          <div><b id="s-xp">0</b><small>XP</small></div>
+          <div><b id="s-pct">0%</b><small>Complete</small></div>
+        </div>
+        <div class="grid33" id="grid33"></div>
+        <p class="note">Gold is finished. Ice is a freeze. The ember outline is next.</p>
+        <div class="stats3 small">
+          <div><b id="s-urges">0</b><small>Urges beaten</small></div>
+          <div><b id="s-freeze">0</b><small>Freezes</small></div>
+          <div><b id="s-rank">Recruit</b><small>Rank</small></div>
+        </div>
+        <div class="stats3 small two">
+          <div><b id="s-checks">0</b><small>Check-ins</small></div>
+          <div><b id="s-badges">0</b><small>Badges</small></div>
+        </div>
+        <div class="badge-row" id="badge-row"></div>
+        <div class="patterns" id="patterns"></div>
+        <label class="field"><span>Why are you doing this?</span>
+          <textarea id="why-input" rows="2" placeholder="Write it in your own words. You will see it in the Shield."></textarea>
+        </label>
+        <div class="row2">
+          <button class="btn ghost" onclick="toggleTheme()" id="theme-btn">Switch to dark</button>
+          <button class="btn ghost" onclick="toggleSound()" id="sound-btn">Sound on</button>
+        </div>
+        <div class="row2">
+          <button class="btn ghost" onclick="toggleHaptics()" id="haptic-btn">Haptics on</button>
+          <button class="btn ghost" onclick="toggleNotify()" id="notify-btn">Reminders off</button>
+        </div>
+        <p class="note" id="notify-note"></p>
+        <button class="btn ghost" id="install-btn" onclick="installApp()" hidden>Install app</button>
+        <div class="row2">
+          <button class="btn ghost" onclick="exportData()">Export</button>
+          <button class="btn ghost" onclick="importData()">Import</button>
+        </div>
+        <button class="btn danger" onclick="slip()">I slipped</button>
+        <button class="link" onclick="resetAll()">Reset progress</button>
+      </section>
+    </div>
+
+    <nav class="tabbar">
+      <button class="tab on" data-v="path" onclick="go('path')"><span>🗺️</span>Path</button>
+      <button class="tab" data-v="shield" onclick="go('shield')"><span>🛡️</span>Shield</button>
+      <button class="tab" data-v="progress" onclick="go('progress')"><span>📈</span>Progress</button>
+    </nav>
+
+    <div class="lesson" id="lesson" aria-hidden="true">
+      <div class="lesson-top">
+        <button class="x" onclick="closeLesson()" aria-label="Close lesson">✕</button>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="hearts" id="hearts"></div>
+      </div>
+      <div class="lesson-body" id="lesson-body"></div>
+      <div class="lesson-foot"><button class="btn" id="cont" onclick="next()">Continue</button></div>
+    </div>
+  <div class="sheet" id="slip" role="dialog" aria-modal="true" aria-labelledby="slip-title" aria-hidden="true"><div class="sheet-card" id="slip-body"></div></div>
+  </main>
+</div>
+
+<script src="js/curriculum.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
